@@ -1,24 +1,22 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import TransactionList from './TransactionList.jsx';
+import BalanceCard from './BalanceCard.jsx';
 
 function App() {
-  const [balance, setBalance] = useState(0);
-  const [income, setIncome] = useState(0);
-  const [expense, setExpense] = useState(0);
-  
-  const transactions = JSON.parse(localStorage.getItem('transactions'));
-  console.log(transactions)
+  const [transactions, setTransactions] = useState(
+    JSON.parse(localStorage.getItem('transactions')) || []
+  );
+  useEffect(()=>{
+    localStorage.setItem('transactions', JSON.stringify(transactions));
+  }, [transactions]);
 
-  
   return(
     <div className='app'>
       <div className='dashboard'>
-        Current balance: {balance}<br/>
-        Income: {income}<br/>
-        Expense: {expense}
+        <BalanceCard transactions={transactions}/>
       </div>
-      <TransactionList/>
+      <TransactionList transactions={transactions} setTransactions={setTransactions}/>
     </div>
   )
 }

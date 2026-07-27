@@ -1,10 +1,7 @@
 import { useEffect, useState } from "react"
 import TransactionCard from './TransactionCard.jsx'
 
-function TransactionList() {
-  const [transactions, setTransactions] = useState(
-    JSON.parse(localStorage.getItem('transactions')) || []
-  );
+function TransactionList({transactions, setTransactions}) {
   const [isAdding, setIsAdding] = useState(false);
   const [titleInput, setTitleInput] = useState('');
   const [typeInput, setTypeInput] = useState('');
@@ -12,9 +9,6 @@ function TransactionList() {
   const [dateInput, setDateInput] = useState('');
   const [filter, setFilter] = useState('');
 
-  useEffect(()=>{
-    localStorage.setItem('transactions', JSON.stringify(transactions));
-  }, [transactions]);
 
   function handleSubmit(e){
     e.preventDefault();
