@@ -33,6 +33,9 @@ function TransactionList() {
   function addingTransaction(){
     setIsAdding(true);
   }
+  function deleteTransaction(id){
+    setTransactions(tr => tr.filter(transaction => transaction.id !== id));
+  }
   
 
   return(
@@ -40,7 +43,7 @@ function TransactionList() {
       <h2>Transactions</h2>
       {transactions.length>0 ? 
       (transactions.map((transaction) => 
-      <TransactionCard tr={transaction} key={transaction.id}/>))
+      <TransactionCard tr={transaction} key={transaction.id} onDelete={deleteTransaction}/>))
       : 
       <p>There is no transaction yet...</p>
       }
