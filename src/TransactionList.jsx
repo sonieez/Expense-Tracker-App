@@ -10,6 +10,7 @@ function TransactionList() {
   const [typeInput, setTypeInput] = useState('');
   const [amountInput, setAmountInput] = useState('');
   const [dateInput, setDateInput] = useState('');
+  const [filter, setFilter] = useState('');
 
   useEffect(()=>{
     localStorage.setItem('transactions', JSON.stringify(transactions));
@@ -38,11 +39,20 @@ function TransactionList() {
   }
   
 
+  const filteredTransactions = transactions.filter((tr) => {
+    return filter==='' ? true : tr.type===filter;
+  })
+
   return(
     <div className="transactions">
       <h2>Transactions</h2>
-      {transactions.length>0 ? 
-      (transactions.map((transaction) => 
+      <select onChange={(e) => setFilter(e.target.value)}>
+        <option value=''>All</option>
+        <option value='income'>Income</option>
+        <option value='expense'>Expense</option>
+      </select>
+      {filteredTransactions.length>0 ? 
+      (filteredTransactions.map((transaction) => 
       <TransactionCard tr={transaction} key={transaction.id} onDelete={deleteTransaction}/>))
       : 
       <p>There is no transaction yet...</p>
