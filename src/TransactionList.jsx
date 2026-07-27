@@ -32,7 +32,6 @@ function TransactionList({transactions, setTransactions}) {
     setTransactions(tr => tr.filter(transaction => transaction.id !== id));
   }
   
-
   const filteredTransactions = transactions.filter((tr) => {
     return filter==='' ? true : tr.type===filter;
   })

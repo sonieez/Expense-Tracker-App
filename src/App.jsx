@@ -11,12 +11,24 @@ function App() {
     localStorage.setItem('transactions', JSON.stringify(transactions));
   }, [transactions]);
 
+  const [searchInput, setSearchInput] = useState('');
+
+  const displayedTransactions = 
+    searchInput==='' ? transactions : transactions.filter((tr)=>{
+    return tr.name.includes(searchInput)
+  });
+
+
   return(
     <div className='app'>
+      <form className='search' onSubmit={(e)=> e.preventDefault()}>
+        <input onChange={(e)=> setSearchInput(e.target.value)} value={searchInput} placeholder='Search transaction...'/>
+        <button>Search</button>
+      </form>
       <div className='dashboard'>
         <BalanceCard transactions={transactions}/>
       </div>
-      <TransactionList transactions={transactions} setTransactions={setTransactions}/>
+      <TransactionList transactions={displayedTransactions} setTransactions={setTransactions}/>
     </div>
   )
 }
