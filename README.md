@@ -20,7 +20,8 @@ A modern and responsive expense tracking application built with **React**. This 
 * CSS
 * Vite
 
+## 🎥 Demo
+🔗 [Expense Tracker App](https://expense-tracker-app-rho-lemon-35.vercel.app/)
+
 ## 📸 Preview
 ![Expense-Tracker App Preview](screenrecord.gif)
-
-## 🎥 Demo
