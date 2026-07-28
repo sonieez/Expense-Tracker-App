@@ -38,45 +38,54 @@ function TransactionList({transactions, setTransactions}) {
 
   return(
     <div className="transactions">
-      <h2>Transactions</h2>
-      <select onChange={(e) => setFilter(e.target.value)}>
-        <option value=''>All</option>
-        <option value='income'>Income</option>
-        <option value='expense'>Expense</option>
-      </select>
-      {filteredTransactions.length>0 ? 
-      (filteredTransactions.map((transaction) => 
-      <TransactionCard tr={transaction} key={transaction.id} onDelete={deleteTransaction}/>))
-      : 
-      <p>There is no transaction yet...</p>
-      }
+      <div className="transactions__head">
+        <h2>Transactions</h2>
+        <select className="transactions__filter" onChange={(e) => setFilter(e.target.value)}>
+          <option value=''>All</option>
+          <option value='income'>Income</option>
+          <option value='expense'>Expense</option>
+        </select>
+      </div>
+
+      <div className="transactions__list">
+        {filteredTransactions.length>0 ? 
+        (filteredTransactions.map((transaction) => 
+        <TransactionCard tr={transaction} key={transaction.id} onDelete={deleteTransaction}/>))
+        : 
+        <p className="transactions__empty">There are no transactions yet...</p>
+        }
+      </div>
+
       {isAdding ? 
-        <form onSubmit={handleSubmit}>
+        <form className="add-form" onSubmit={handleSubmit}>
           <input
+            className="add-form__input"
             onChange={(e)=> setTitleInput(e.target.value)}
             placeholder="Title" 
             required
           />
-          <select onChange={(e)=> setTypeInput(e.target.value)} required>
+          <select className="add-form__select" onChange={(e)=> setTypeInput(e.target.value)} required>
             <option value=''>Type</option>
             <option value='expense'>Expense</option>
             <option value='income'>Income</option>
           </select>
           <input
+            className="add-form__input"
             onChange={(e)=> setAmountInput(e.target.value)}
             placeholder="Amount" 
             required
           />
           <input
+            className="add-form__input add-form__input--date"
             onChange={(e)=> setDateInput(e.target.value)}
             type='date' 
             placeholder="Date" 
             required
           />
-          <button>Add</button>
+          <button className="add-form__submit">Add Transaction</button>
         </form>
         :
-        <button onClick={addingTransaction}>Add new Transaction</button>
+        <button className="add-btn" onClick={addingTransaction}>+ Add New Transaction</button>
       }
       
     </div>
